@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nexus-dark: #050505;
+  --color-nexus-darker: #020202;
+  --color-nexus-purple: #7e22ce;
+  --color-nexus-blue: #3b82f6;
+  --color-nexus-neonPurple: #d8b4fe;
+  --color-nexus-neonBlue: #93c5fd;
+  --color-nexus-surface: rgba(255, 255, 255, 0.03);
+  --color-nexus-surfaceHover: rgba(255, 255, 255, 0.08);
+  --color-nexus-border: rgba(255, 255, 255, 0.1);
+
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-nexus-dark text-white antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-nexus-surface backdrop-blur-xl border border-nexus-border shadow-2xl;
+  }
+  
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl transition-all duration-300 hover:bg-white/10;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-nexus-blue to-nexus-purple;
+  }
+}
